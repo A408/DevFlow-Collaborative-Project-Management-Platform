@@ -47,11 +47,13 @@ Any non-zero command exit code fails the job. Developers can inspect the failed 
 
 ## Backend smoke tests
 
-`server/test/app.test.js` covers three basic HTTP behaviors:
+`server/test/app.test.js` covers five HTTP behaviors:
 
 - `GET /` returns HTTP 200 and the expected welcome message.
 - `GET /api/health` returns HTTP 200, a healthy status, a parseable timestamp, and numeric uptime.
 - An unknown route returns HTTP 404 and a structured error message.
+- An unsupported `POST` method on the health route returns HTTP 404 and includes the method/path.
+- Malformed JSON input returns HTTP 400 with a structured error response.
 
 The test imports the Express app and starts it on port `0`, allowing the operating system to select an available port. The test server is closed after the suite. These tests do not require a live database.
 
@@ -94,11 +96,11 @@ Prisma validation does not run migrations and does not require a live database c
 
 ## Validation status
 
-The latest workflow revision completed successfully on GitHub Actions for commit `a642c723f8a7d3b872dc72d499c5d8235969935c` (run #10). Dependency installation, backend syntax check, Prisma schema validation, all three backend smoke tests, and the React production build passed. The workflow uses `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`; the project runtime remains Node.js 20. [View run #10](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48481950217).
+The latest workflow revision completed successfully on GitHub Actions for commit `a642c723f8a7d3b872dc72d499c5d8235969935c` (run #10). Dependency installation, backend syntax check, Prisma schema validation, all five backend API tests, and the React production build passed. The workflow uses `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`; the project runtime remains Node.js 20. [View run #10](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48481950217).
 
 The feature-branch `push` trigger has been verified by the hosted run. The `pull_request` trigger targeting `main` is configured but cannot be exercised for this introducing PR until the workflow is present on the upstream base branch; subsequent PRs can verify it after merge.
 
-The current API suite contains three smoke tests. The repository does not currently define an ESLint script/configuration or a comprehensive integration/end-to-end suite, so this workflow does not claim to provide those checks.
+The current API suite contains five API tests. The repository does not currently define an ESLint script/configuration or a comprehensive integration/end-to-end suite, so this workflow does not claim to provide those checks.
 
 ## Related report
 
