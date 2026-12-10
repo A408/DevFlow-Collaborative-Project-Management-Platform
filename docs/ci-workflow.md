@@ -24,11 +24,12 @@ flowchart TD
     E --> F[Restore npm cache]
     F --> G[Install npm workspaces]
     G --> H[Backend syntax check]
-    H --> I[Backend API tests]
-    I --> J[Build React client]
-    J --> K{Checks successful?}
-    K -->|Yes| L[Green CI result]
-    K -->|No| M[Failed run and logs]
+    H --> I[Prisma schema validation]
+    I --> J[Backend API tests]
+    J --> K[Build React client]
+    K --> L{Checks successful?}
+    L -->|Yes| M[Green CI result]
+    L -->|No| N[Failed run and logs]
 ```
 
 ## Workflow steps
@@ -38,8 +39,9 @@ flowchart TD
 3. **npm cache:** restores npm's package-download cache from `~/.npm`.
 4. **Dependency installation:** runs `npm install --no-audit --no-fund` at the repository root. npm installs the root workspace and the `client` and `server` workspaces.
 5. **Backend syntax check:** runs `npm run check -w server`. The current server script invokes `node --check src/server.js`.
-6. **Backend tests:** runs `npm run test -w server`, which uses Node's built-in test runner.
-7. **Frontend build:** runs `npm run build -w client`, which invokes the Vite production build.
+6. **Prisma schema validation:** runs `npm run db:validate -w server` with a placeholder PostgreSQL URL. Prisma checks schema syntax and consistency; this step does not connect to or migrate a database.
+7. **Backend tests:** runs `npm run test -w server`, which uses Node's built-in test runner.
+8. **Frontend build:** runs `npm run build -w client`, which invokes the Vite production build.
 
 Any non-zero command exit code fails the job. Developers can inspect the failed step's logs in the Actions run.
 
@@ -66,9 +68,20 @@ Run these commands from the repository root:
 ```bash
 npm install --no-audit --no-fund
 npm run check -w server
+npm run db:validate -w server
 npm run test -w server
 npm run build -w client
 ```
+
+The Prisma validation command needs a `DATABASE_URL` value for schema validation. For local validation without a running database, set a placeholder PostgreSQL URL:
+
+```bash
+# Windows CMD
+set DATABASE_URL=postgresql://ci:ci@localhost:5432/devflow?schema=public
+npm run db:validate -w server
+```
+
+Prisma validation does not run migrations and does not require a live database connection.
 
 ## Security and reliability
 
@@ -76,17 +89,14 @@ npm run build -w client
 - No application secrets are required for these checks.
 - The job has a 15-minute timeout.
 - Concurrency cancels an older run for the same pull request or ref when a newer commit is pushed.
-- Tests use an ephemeral local HTTP port.
+- Tests use an ephemeral HTTP port.
+- Prisma validation uses a non-secret placeholder URL and does not connect to the database.
 
 ## Validation status
 
-The contributor ran the following checks locally:
+The original CI pipeline completed successfully on GitHub Actions for the latest previously reviewed branch commit (run #3). The expanded pipeline with Prisma validation must also complete successfully before the PR is marked ready for review.
 
-- Backend syntax check: passed.
-- Backend tests: 3 passed, 0 failed.
-- React production build: passed.
-
-These local results are separate from GitHub-hosted Actions. The remote workflow must be confirmed in the repository's Actions tab before reporting that hosted CI passed.
+The current API suite contains three smoke tests. The repository does not currently define an ESLint script/configuration or a comprehensive integration/end-to-end suite, so this workflow does not claim to provide those checks.
 
 ## Related report
 
