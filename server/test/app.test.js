@@ -51,3 +51,26 @@ test('unknown routes return a structured 404 response', async () => {
   assert.equal(body.success, false);
   assert.match(body.message, /Route not found/);
 });
+
+test('unsupported methods return a structured 404 response', async () => {
+  const response = await fetch(`${baseUrl}/api/health`, { method: 'POST' });
+  const body = await response.json();
+
+  assert.equal(response.status, 404);
+  assert.equal(body.success, false);
+  assert.match(body.message, /Route not found: POST \/api\/health/);
+});
+
+test('malformed JSON requests return a client error', async () => {
+  const response = await fetch(baseUrl, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: '{"invalid":'
+  });
+  const body = await response.json();
+
+  assert.equal(response.status, 400);
+  assert.equal(body.success, false);
+  assert.equal(typeof body.message, 'string');
+  assert.ok(body.message.length > 0);
+});
