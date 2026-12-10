@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Backend checks, tests, and frontend build
+    name: Backend checks, tests, Prisma validation, and frontend build
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -47,6 +47,12 @@ jobs:
 
       - name: Check backend syntax
         run: npm run check -w server
+
+      - name: Validate Prisma schema
+        run: npm run db:validate -w server
+        env:
+          # Prisma validates the schema without opening a database connection.
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/devflow?schema=public
 
       - name: Run backend tests
         run: npm run test -w server
