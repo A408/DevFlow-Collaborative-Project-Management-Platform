@@ -136,11 +136,11 @@ The repository did not have a committed root npm lockfile when implemented, so t
 - [x] Document workflow and local commands.
 - [x] Run original pipeline locally (syntax, three tests, frontend build).
 - [x] Original hosted workflow run succeeded on the fork.
-- [ ] Confirm the expanded hosted workflow run, including Prisma validation.
+- [x] Confirm the expanded hosted workflow run, including Prisma validation (run #7 passed).
 - [ ] Obtain maintainer review and merge the pull request.
 
 ## 13. Pull request
 
 Implementation is submitted through [PR #86](https://github.com/rajan9test/DevFlow-Collaborative-Project-Management-Platform/pull/86).
 
-**Current contribution status:** foundational CI and local checks are implemented; the expanded Prisma validation run and maintainer approval are pending.
+**Current contribution status:** the expanded hosted CI workflow passed (run #7); maintainer review and merge are pending.
