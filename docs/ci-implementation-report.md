@@ -73,6 +73,8 @@ The added test file starts the Express application on an ephemeral local port an
 | `GET /` | HTTP 200 and the expected API welcome message. |
 | `GET /api/health` | HTTP 200, healthy status, parseable timestamp, and numeric uptime. |
 | Unknown route | HTTP 404 with a structured error response. |
+| Unsupported method | HTTP 404 with the request method and path. |
+| Malformed JSON | HTTP 400 with a structured error response. |
 
 The test server is closed after the suite. The tests do not require a running database.
 
@@ -101,7 +103,7 @@ set DATABASE_URL=postgresql://ci:ci@localhost:5432/devflow?schema=public
 npm run db:validate -w server
 ```
 
-Previously observed local results for the original pipeline were: backend syntax check passed, three backend smoke tests passed, and React production build passed. The expanded pipeline, including Prisma schema validation, passed in hosted GitHub Actions run #11 on commit `bafc0d8d5194ca8e44557248ccbd6384396421da`. [View run #11](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48482114600).
+Previously observed local results for the original pipeline were: backend syntax check passed, five backend API tests passed, and React production build passed. The expanded pipeline, including Prisma schema validation, passed in hosted GitHub Actions run #11 on commit `bafc0d8d5194ca8e44557248ccbd6384396421da`. [View run #11](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48482114600).
 
 ## 9. Dependency caching and lockfile decision
 
@@ -121,7 +123,7 @@ The repository did not have a committed root npm lockfile when implemented, so t
 ## 11. Scope and limitations
 
 - This is CI, not Continuous Deployment; it does not deploy the application.
-- The API suite currently contains three smoke tests, not a comprehensive integration or end-to-end suite.
+- The API suite currently contains five API tests, not a comprehensive integration or end-to-end suite.
 - The repository does not currently define an ESLint script/configuration; linting is not claimed.
 - Prisma schema validation is included, but database migrations are not run.
 - The syntax-check script checks the server entry point; it is not a full static-analysis pass over every source file.
