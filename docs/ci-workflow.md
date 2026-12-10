@@ -96,7 +96,7 @@ Prisma validation does not run migrations and does not require a live database c
 
 ## Validation status
 
-The latest workflow revision completed successfully on GitHub Actions for commit `a642c723f8a7d3b872dc72d499c5d8235969935c` (run #10). Dependency installation, backend syntax check, Prisma schema validation, all five backend API tests, and the React production build passed. The workflow uses `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`; the project runtime remains Node.js 20. [View run #10](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48481950217).
+The original hosted workflow run #10 passed the pipeline with the original three API smoke tests. After adding two negative-path API tests, the expanded five-test suite and full pipeline passed in hosted run #15 on commit `63b824ec3e3b9c8ab7e0f7aea57d8c38005d813e`. This run passed dependency installation, backend syntax, Prisma schema validation, all five API tests, and the React production build. [View run #15](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48483537355). The workflow uses `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`; the project runtime remains Node.js 20.
 
 The feature-branch `push` trigger has been verified by the hosted run. The `pull_request` trigger targeting `main` is configured but cannot be exercised for this introducing PR until the workflow is present on the upstream base branch; subsequent PRs can verify it after merge.
 
