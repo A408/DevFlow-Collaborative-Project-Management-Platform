@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-This contribution adds a GitHub Actions Continuous Integration (CI) workflow to validate DevFlow changes. It installs npm workspaces, checks backend JavaScript syntax, validates the Prisma schema, runs backend API smoke tests, and builds the React client. It runs for pushes to matching `feature/issue-*` branches and pull requests targeting `main`.
+This contribution adds a GitHub Actions Continuous Integration (CI) workflow to validate DevFlow changes. It installs npm workspaces, checks backend JavaScript syntax, validates the Prisma schema, runs five backend API tests, and builds the React client. It runs for pushes to matching `feature/issue-*` branches and pull requests targeting `main`.
 
 The workflow is a foundational CI layer. It does not claim to replace linting, comprehensive integration/end-to-end tests, database migrations, or maintainer review.
 
@@ -103,7 +103,7 @@ set DATABASE_URL=postgresql://ci:ci@localhost:5432/devflow?schema=public
 npm run db:validate -w server
 ```
 
-Previously observed local results for the original pipeline were: backend syntax check passed, five backend API tests passed, and React production build passed. The expanded pipeline, including Prisma schema validation, passed in hosted GitHub Actions run #11 on commit `bafc0d8d5194ca8e44557248ccbd6384396421da`. [View run #11](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48482114600).
+The original local pipeline validation covered backend syntax, the original three smoke tests, and the React production build. After adding two negative-path API tests, the expanded five-test suite and full pipeline passed in hosted GitHub Actions run #15 on commit `63b824ec3e3b9c8ab7e0f7aea57d8c38005d813e`. This run included dependency installation, backend syntax, Prisma schema validation, all five API tests, and the React production build. [View run #15](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48483537355).
 
 ## 9. Dependency caching and lockfile decision
 
@@ -138,7 +138,7 @@ The repository did not have a committed root npm lockfile when implemented, so t
 - [x] Document workflow and local commands.
 - [x] Run original pipeline locally (syntax, three tests, frontend build).
 - [x] Original hosted workflow run succeeded on the fork.
-- [x] Confirm the expanded hosted workflow run, including Prisma validation (run #11 passed).
+- [x] Confirm the expanded hosted workflow run, including Prisma validation and five API tests (run #15 passed).
 - [x] Upgrade GitHub Actions to Node.js 24-compatible action releases and confirm the hosted run succeeds.
 - [ ] Obtain maintainer review and merge the pull request.
 
@@ -146,4 +146,4 @@ The repository did not have a committed root npm lockfile when implemented, so t
 
 Implementation is submitted through [PR #86](https://github.com/rajan9test/DevFlow-Collaborative-Project-Management-Platform/pull/86).
 
-**Current contribution status:** the latest hosted CI workflow passed (run #11). The feature-branch push trigger is verified; the `pull_request` trigger targeting upstream `main` must be exercised after the workflow is merged into the base branch. Maintainer review and merge are pending.
+**Current contribution status:** the latest expanded hosted CI workflow passed (run #15). The feature-branch push trigger is verified; the `pull_request` trigger targeting upstream `main` must be exercised after the workflow is merged into the base branch. Maintainer review and merge are pending.
