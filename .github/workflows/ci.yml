@@ -1,6 +1,11 @@
 name: CI
 
 on:
+  # Run CI on feature branches in the fork so the workflow can be validated
+  # before the first PR that introduces it is merged into the upstream default branch.
+  push:
+    branches:
+      - "feature/issue-*"
   pull_request:
     branches:
       - main
