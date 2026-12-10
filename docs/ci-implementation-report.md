@@ -101,7 +101,7 @@ set DATABASE_URL=postgresql://ci:ci@localhost:5432/devflow?schema=public
 npm run db:validate -w server
 ```
 
-Previously observed local results for the original pipeline were: backend syntax check passed, three backend smoke tests passed, and React production build passed. The expanded Prisma step must be confirmed by its new hosted Actions run before claiming the expanded workflow passes.
+Previously observed local results for the original pipeline were: backend syntax check passed, three backend smoke tests passed, and React production build passed. The expanded pipeline, including Prisma schema validation, passed in hosted GitHub Actions run #11 on commit `bafc0d8d5194ca8e44557248ccbd6384396421da`. [View run #11](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48482114600).
 
 ## 9. Dependency caching and lockfile decision
 
@@ -136,11 +136,12 @@ The repository did not have a committed root npm lockfile when implemented, so t
 - [x] Document workflow and local commands.
 - [x] Run original pipeline locally (syntax, three tests, frontend build).
 - [x] Original hosted workflow run succeeded on the fork.
-- [x] Confirm the expanded hosted workflow run, including Prisma validation (run #7 passed).
+- [x] Confirm the expanded hosted workflow run, including Prisma validation (run #11 passed).
+- [x] Upgrade GitHub Actions to Node.js 24-compatible action releases and confirm the hosted run succeeds.
 - [ ] Obtain maintainer review and merge the pull request.
 
 ## 13. Pull request
 
 Implementation is submitted through [PR #86](https://github.com/rajan9test/DevFlow-Collaborative-Project-Management-Platform/pull/86).
 
-**Current contribution status:** the expanded hosted CI workflow passed (run #7); maintainer review and merge are pending.
+**Current contribution status:** the latest hosted CI workflow passed (run #11). The feature-branch push trigger is verified; the `pull_request` trigger targeting upstream `main` must be exercised after the workflow is merged into the base branch. Maintainer review and merge are pending.
