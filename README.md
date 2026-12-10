@@ -5,7 +5,7 @@ A student-built project management SaaS using **React + Node.js + Express + Post
 ## Monorepo
 - `client/`: React + Vite frontend
 - `server/`: Express API using MVC-style modules
-- `docs/`: architecture, setup and contribution guides
+- `docs/`: architecture, setup, [frontend design refresh](docs/frontend-design-refresh.md), and contribution guides
 - `docker-compose.yml`: local PostgreSQL
 
 ## Prerequisites
@@ -26,4 +26,4 @@ Health: http://localhost:5000/api/health
 Read [CONTRIBUTING.md](CONTRIBUTING.md), choose an open issue, wait for assignment, create a feature branch, and submit a pull request referencing the issue. Do not work on an issue assigned to another student.
 
 ## Project status
-This repository contains the initial working foundation. Features are intentionally divided into GitHub issues for student implementation.
+The frontend landing page introduces the DevFlow visual identity and product direction. Product functionality is implemented incrementally through the backend and frontend feature issues.
