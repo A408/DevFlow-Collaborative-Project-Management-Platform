@@ -94,7 +94,7 @@ Prisma validation does not run migrations and does not require a live database c
 
 ## Validation status
 
-The original CI pipeline completed successfully on GitHub Actions for the latest previously reviewed branch commit (run #3). The expanded pipeline with Prisma validation must also complete successfully before the PR is marked ready for review.
+The expanded CI pipeline completed successfully on GitHub Actions for the latest branch commit in run #7. The run passed dependency installation, backend syntax check, Prisma schema validation, all backend smoke tests, and the React production build. [View run #7](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48480885676).
 
 The current API suite contains three smoke tests. The repository does not currently define an ESLint script/configuration or a comprehensive integration/end-to-end suite, so this workflow does not claim to provide those checks.
 
