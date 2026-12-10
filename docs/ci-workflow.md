@@ -34,9 +34,9 @@ flowchart TD
 
 ## Workflow steps
 
-1. **Checkout:** fetches the source revision being validated using `actions/checkout@v4`.
-2. **Node setup:** configures Node.js 20 using `actions/setup-node@v4`.
-3. **npm cache:** restores npm's package-download cache from `~/.npm`.
+1. **Checkout:** fetches the source revision being validated using `actions/checkout@v7`.
+2. **Node setup:** configures Node.js 20 using `actions/setup-node@v7`.
+3. **npm cache:** restores npm's package-download cache from `~/.npm` using `actions/cache@v5`.
 4. **Dependency installation:** runs `npm install --no-audit --no-fund` at the repository root. npm installs the root workspace and the `client` and `server` workspaces.
 5. **Backend syntax check:** runs `npm run check -w server`. The current server script invokes `node --check src/server.js`.
 6. **Prisma schema validation:** runs `npm run db:validate -w server` with a placeholder PostgreSQL URL. Prisma checks schema syntax and consistency; this step does not connect to or migrate a database.
@@ -94,7 +94,9 @@ Prisma validation does not run migrations and does not require a live database c
 
 ## Validation status
 
-The expanded CI pipeline completed successfully on GitHub Actions for the latest branch commit in run #7. The run passed dependency installation, backend syntax check, Prisma schema validation, all backend smoke tests, and the React production build. [View run #7](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48480885676).
+The latest workflow revision completed successfully on GitHub Actions for commit `a642c723f8a7d3b872dc72d499c5d8235969935c` (run #10). Dependency installation, backend syntax check, Prisma schema validation, all three backend smoke tests, and the React production build passed. The workflow uses `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`; the project runtime remains Node.js 20. [View run #10](https://github.com/A408/DevFlow-Collaborative-Project-Management-Platform/actions/runs/48481950217).
+
+The feature-branch `push` trigger has been verified by the hosted run. The `pull_request` trigger targeting `main` is configured but cannot be exercised for this introducing PR until the workflow is present on the upstream base branch; subsequent PRs can verify it after merge.
 
 The current API suite contains three smoke tests. The repository does not currently define an ESLint script/configuration or a comprehensive integration/end-to-end suite, so this workflow does not claim to provide those checks.
 
